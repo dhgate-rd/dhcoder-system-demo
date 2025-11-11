@@ -1,0 +1,14 @@
+.container {
+  height: 100%;
+}
+
+.summaryRow {
+  margin-bottom: 24px;
+}
+
+.searchArea {
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: var(--color-fill-2);
+  border-radius: 4px;
+}

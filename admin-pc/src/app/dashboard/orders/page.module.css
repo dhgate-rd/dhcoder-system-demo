@@ -1,0 +1,45 @@
+.container {
+  padding: 24px;
+  background-color: var(--color-bg-2);
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+.searchArea {
+  margin-bottom: 16px;
+}
+
+.statCard {
+  text-align: center;
+  padding: 16px;
+}
+
+.statValue {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text-1);
+  margin: 8px 0;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--color-text-3);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}

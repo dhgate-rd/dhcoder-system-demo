@@ -1,0 +1,51 @@
+.container {
+  padding: 20px;
+}
+
+.formSection {
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-2);
+}
+
+.settingItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--color-fill-1);
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.settingLabel {
+  flex: 1;
+}
+
+.settingTitle {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.settingDesc {
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+
+.settingControl {
+  margin-left: 16px;
+}
+
+.saveButton {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+}

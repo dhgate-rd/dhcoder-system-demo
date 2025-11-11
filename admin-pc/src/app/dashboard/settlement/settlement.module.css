@@ -1,0 +1,31 @@
+.container {
+  height: 100%;
+}
+
+.searchArea {
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: var(--color-fill-2);
+  border-radius: 4px;
+}
+
+.taxInfo {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: var(--color-fill-2);
+  border-radius: 4px;
+}
+
+.taxInfo h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+.taxInfo p {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--color-text-2);
+  line-height: 1.6;
+}

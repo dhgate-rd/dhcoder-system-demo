@@ -1,0 +1,26 @@
+.container {
+  padding: 20px;
+}
+
+.filterBar {
+  padding: 16px;
+  background-color: var(--color-fill-2);
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.statCard {
+  text-align: center;
+  padding: 20px;
+}
+
+.statValue {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--color-text-3);
+}

@@ -1,0 +1,32 @@
+.container {
+  padding: 20px;
+  background-color: var(--color-bg-2);
+  min-height: 100vh;
+}
+
+.toolbar {
+  margin-bottom: 16px;
+}
+
+.statsRow {
+  margin-bottom: 16px;
+}
+
+.chartCard {
+  margin-bottom: 16px;
+}
+
+.chartRow {
+  margin-bottom: 16px;
+}
+
+.tableCard {
+  margin-bottom: 16px;
+}
+
+/* 响应式适配 */
+@media screen and (max-width: 1200px) {
+  .container {
+    padding: 16px;
+  }
+}

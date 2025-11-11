@@ -1,0 +1,30 @@
+.container {
+  height: 100%;
+}
+
+.searchArea {
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: var(--color-fill-2);
+  border-radius: 4px;
+}
+
+.notice {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: var(--color-warning-light-1);
+  border-radius: 4px;
+  border-left: 3px solid var(--color-warning-6);
+}
+
+.notice p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: var(--color-text-2);
+  line-height: 1.6;
+}
+
+.notice p:first-child {
+  font-weight: 600;
+  color: var(--color-text-1);
+}

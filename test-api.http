@@ -1,0 +1,281 @@
+# Mock API 快速测试脚本
+# 使用 VS Code REST Client 扩展运行
+
+### 变量定义
+@h5BaseUrl = http://localhost:3000/api
+@adminBaseUrl = http://localhost:3000/api
+@enterpriseToken = 
+@workerToken = 
+@adminToken = 
+
+###############################################
+# 客户端 H5 API 测试
+###############################################
+
+### 1. 企业注册
+POST {{h5BaseUrl}}/auth/register/enterprise
+Content-Type: application/json
+
+{
+  "name": "测试科技有限公司",
+  "tax_number": "91310115MA1K3B0TEST",
+  "password": "Password@123",
+  "contact_person": "测试经理",
+  "contact_phone": "13800138888",
+  "address": "上海市浦东新区测试路100号"
+}
+
+### 2. 工人注册
+POST {{h5BaseUrl}}/auth/register/worker
+Content-Type: application/json
+
+{
+  "name": "测试工人",
+  "phone": "13900139999",
+  "password": "Password@123",
+  "id_card_no": "310101199001011234",
+  "verification_code": "123456"
+}
+
+### 3. 企业登录
+POST {{h5BaseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "account": "91310115MA1K3B0B3G",
+  "password": "Password@123",
+  "user_type": "enterprise"
+}
+
+### 4. 工人登录
+POST {{h5BaseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "account": "13900139000",
+  "password": "Password@123",
+  "user_type": "worker"
+}
+
+### 5. 发布需求（需要企业 Token）
+POST {{h5BaseUrl}}/demands
+Authorization: Bearer {{enterpriseToken}}
+Content-Type: application/json
+
+{
+  "title": "测试需求-仓库装卸工5名",
+  "description": "测试需求描述，要求体力好",
+  "category": "装卸",
+  "address": "上海市浦东新区测试路200号",
+  "worker_count": 5,
+  "budget": 300.00,
+  "work_days": 3,
+  "required_date": "2024-08-10T09:00:00Z"
+}
+
+### 6. 获取需求列表
+GET {{h5BaseUrl}}/demands?page=1&limit=10&category=装卸
+
+### 7. 获取需求详情
+GET {{h5BaseUrl}}/demands/1
+
+### 8. 工人响应需求（需要工人 Token）
+POST {{h5BaseUrl}}/demands/1/responses
+Authorization: Bearer {{workerToken}}
+Content-Type: application/json
+
+{
+  "quoted_price": 280.00,
+  "estimated_completion": "2024-08-13T18:00:00Z",
+  "advantages": "测试工人，经验丰富"
+}
+
+### 9. 获取需求响应列表（需要企业 Token）
+GET {{h5BaseUrl}}/demands/1/responses?status=1
+Authorization: Bearer {{enterpriseToken}}
+
+### 10. 创建订单（需要企业 Token）
+POST {{h5BaseUrl}}/orders
+Authorization: Bearer {{enterpriseToken}}
+Content-Type: application/json
+
+{
+  "demand_id": 1,
+  "worker_id": 2001,
+  "order_amount": 1500.00
+}
+
+### 11. 获取订单列表（工人端）
+GET {{h5BaseUrl}}/orders?user_type=worker&status=1&page=1&limit=10
+Authorization: Bearer {{workerToken}}
+
+### 12. 获取订单列表（企业端）
+GET {{h5BaseUrl}}/orders?user_type=enterprise&status=1&page=1&limit=10
+Authorization: Bearer {{enterpriseToken}}
+
+### 13. 获取订单详情
+GET {{h5BaseUrl}}/orders/1001
+Authorization: Bearer {{workerToken}}
+
+### 14. 提交完成情况（需要工人 Token）
+PUT {{h5BaseUrl}}/orders/1001
+Authorization: Bearer {{workerToken}}
+Content-Type: application/json
+
+{
+  "work_end_time": "2024-08-10T18:00:00Z",
+  "actual_work_days": 3,
+  "completion_remark": "测试完成情况，工作顺利完成",
+  "completion_attachments": [
+    "https://example.com/test-image1.jpg",
+    "https://example.com/test-image2.jpg"
+  ]
+}
+
+### 15. 获取支付记录（工人端）
+GET {{h5BaseUrl}}/payments?user_type=worker&flow_type=4&page=1&limit=10
+Authorization: Bearer {{workerToken}}
+
+### 16. 获取支付记录（企业端）
+GET {{h5BaseUrl}}/payments?user_type=enterprise&flow_type=1&page=1&limit=10
+Authorization: Bearer {{enterpriseToken}}
+
+### 17. 创建支付（企业充值）
+POST {{h5BaseUrl}}/payments
+Authorization: Bearer {{enterpriseToken}}
+Content-Type: application/json
+
+{
+  "amount": 5000.00,
+  "payment_method": 1,
+  "flow_type": 1
+}
+
+### 18. 获取账户信息（工人端）
+GET {{h5BaseUrl}}/accounts?user_type=worker
+Authorization: Bearer {{workerToken}}
+
+### 19. 获取账户信息（企业端）
+GET {{h5BaseUrl}}/accounts?user_type=enterprise
+Authorization: Bearer {{enterpriseToken}}
+
+###############################################
+# 管理端 PC API 测试
+###############################################
+
+### 20. 管理员登录
+POST {{adminBaseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "account": "admin",
+  "password": "Admin@123"
+}
+
+### 21. 获取仪表盘数据
+GET {{adminBaseUrl}}/statistics/dashboard
+Authorization: Bearer {{adminToken}}
+
+### 22. 获取企业列表
+GET {{adminBaseUrl}}/enterprises?page=1&limit=10&status=1
+Authorization: Bearer {{adminToken}}
+
+### 23. 搜索企业
+GET {{adminBaseUrl}}/enterprises?page=1&limit=10&keyword=示例
+Authorization: Bearer {{adminToken}}
+
+### 24. 获取工人列表
+GET {{adminBaseUrl}}/workers?page=1&limit=10&auth_status=2
+Authorization: Bearer {{adminToken}}
+
+### 25. 搜索工人
+GET {{adminBaseUrl}}/workers?page=1&limit=10&keyword=张三
+Authorization: Bearer {{adminToken}}
+
+### 26. 获取待审核工人列表
+GET {{adminBaseUrl}}/workers?page=1&limit=10&auth_status=1
+Authorization: Bearer {{adminToken}}
+
+### 27. 获取结算列表
+GET {{adminBaseUrl}}/settlements?status=0&page=1&limit=10
+Authorization: Bearer {{adminToken}}
+
+### 28. 批量结算
+POST {{adminBaseUrl}}/settlements/batch
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "settlement_ids": [1, 2]
+}
+
+### 29. 获取发票列表
+GET {{adminBaseUrl}}/invoices?status=0&page=1&limit=10
+Authorization: Bearer {{adminToken}}
+
+### 30. 获取发票详情
+GET {{adminBaseUrl}}/invoices/1
+Authorization: Bearer {{adminToken}}
+
+### 31. 审核通过发票
+PUT {{adminBaseUrl}}/invoices/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "action": "approve"
+}
+
+### 32. 审核拒绝发票
+PUT {{adminBaseUrl}}/invoices/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "action": "reject",
+  "reject_reason": "测试拒绝：发票信息不完整"
+}
+
+### 33. 开具发票
+PUT {{adminBaseUrl}}/invoices/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "action": "issue"
+}
+
+### 34. 获取工人薪酬统计
+GET {{adminBaseUrl}}/reports/worker-salary?month=2024-07
+Authorization: Bearer {{adminToken}}
+
+### 35. 搜索工人薪酬
+GET {{adminBaseUrl}}/reports/worker-salary?month=2024-07&keyword=张三
+Authorization: Bearer {{adminToken}}
+
+### 36. 导出薪酬报表
+GET {{adminBaseUrl}}/reports/worker-salary?month=2024-07&export=true
+Authorization: Bearer {{adminToken}}
+
+###############################################
+# 测试说明
+###############################################
+
+# 1. 安装 VS Code 扩展：REST Client
+# 2. 确保前端服务已启动：
+#    - 客户端 H5: pnpm dev (端口 3000)
+#    - 管理端 PC: pnpm dev (端口 3001)
+# 3. 点击请求上方的 "Send Request" 发送测试
+# 4. 登录成功后，将返回的 token 填入上方变量定义中
+# 5. 然后可以测试需要认证的接口
+
+###############################################
+# Mock 测试账号
+###############################################
+
+# 企业账号: 91310115MA1K3B0B3G / Password@123
+# 工人账号: 13900139000 / Password@123
+# 超级管理员: admin / Admin@123
+# 财务管理员: finance / Finance@123
+# 业务管理员: business / Business@123
+# 验证码: 123456

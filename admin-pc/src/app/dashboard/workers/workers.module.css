@@ -1,0 +1,95 @@
+.container {
+  padding: 20px;
+}
+
+/* 统计卡片 */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  border-radius: 8px;
+  color: white;
+}
+
+.statCard:nth-child(2) {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.statCard:nth-child(3) {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.statCard:nth-child(4) {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.statLabel {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* 搜索区域 */
+.searchArea {
+  margin-bottom: 20px;
+  padding: 16px;
+  background-color: var(--color-fill-2);
+  border-radius: 4px;
+}
+
+/* 评分样式 */
+.rating {
+  font-weight: bold;
+  color: var(--color-text-1);
+  font-size: 16px;
+}
+
+.ratingStars {
+  color: #faad14;
+  font-size: 14px;
+}
+
+/* 详情内容 */
+.detailContent {
+  padding: 16px 0;
+}
+
+.actionArea {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border-2);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .statsRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 12px;
+  }
+
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .searchArea {
+    padding: 12px;
+  }
+}

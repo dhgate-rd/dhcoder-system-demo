@@ -1,0 +1,100 @@
+.container {
+  padding: 0;
+}
+
+.searchBar {
+  margin-bottom: 20px;
+}
+
+.table {
+  margin-top: 20px;
+}
+
+.detailContent {
+  padding: 10px 0;
+}
+
+.detailItem {
+  display: flex;
+  margin-bottom: 16px;
+  line-height: 32px;
+}
+
+.detailLabel {
+  width: 120px;
+  color: var(--color-text-3);
+  font-weight: 500;
+}
+
+.detailValue {
+  flex: 1;
+  color: var(--color-text-1);
+}
+
+.statisticsCard {
+  margin-bottom: 20px;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.statItem {
+  padding: 20px;
+  background: var(--color-bg-2);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--color-text-3);
+  margin-bottom: 8px;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--color-text-1);
+}
+
+.statValue.pending {
+  color: rgb(var(--orange-6));
+}
+
+.statValue.active {
+  color: rgb(var(--green-6));
+}
+
+.statValue.frozen {
+  color: rgb(var(--red-6));
+}
+
+.statValue.rejected {
+  color: rgb(var(--gray-6));
+}
+
+/* 响应式布局 */
+@media (max-width: 1200px) {
+  .statsRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .searchBar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .detailLabel {
+    width: 100px;
+  }
+}

@@ -1,0 +1,72 @@
+.container {
+  padding: 24px;
+  background-color: var(--color-bg-2);
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+.searchArea {
+  margin-bottom: 16px;
+}
+
+.statCards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.statValue {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text-1);
+  margin: 8px 0;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--color-text-3);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.drawerContent {
+  padding: 16px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--color-text-1);
+}
+
+.amountHighlight {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-danger-6);
+}

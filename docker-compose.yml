@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # 客户端H5服务
+  client-h5:
+    build:
+      context: ./client-h5
+      dockerfile: Dockerfile
+    container_name: employment-client-h5
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${API_URL:-http://localhost:3000/api}
+    restart: unless-stopped
+    networks:
+      - employment-network
+
+  # 管理端PC服务
+  admin-pc:
+    build:
+      context: ./admin-pc
+      dockerfile: Dockerfile
+    container_name: employment-admin-pc
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${API_URL:-http://localhost:3000/api}
+    restart: unless-stopped
+    networks:
+      - employment-network
+
+  # Nginx反向代理（可选）
+  nginx:
+    image: nginx:alpine
+    container_name: employment-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - client-h5
+      - admin-pc
+    restart: unless-stopped
+    networks:
+      - employment-network
+
+networks:
+  employment-network:
+    driver: bridge

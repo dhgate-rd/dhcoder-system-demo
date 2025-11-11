@@ -1,0 +1,330 @@
+.layout {
+  /* 淡蓝色主题色系 */
+  --primary-color: #4A90E2;
+  --primary-light: #E8F4FD;
+  --primary-lighter: #F5FAFF;
+  --primary-dark: #2E5C8A;
+  --hover-bg: #EBF5FF;
+  --active-bg: #D6ECFF;
+  
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sider {
+  background: linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 100%) !important;
+  box-shadow: 2px 0 12px rgba(74, 144, 226, 0.08);
+  z-index: 100;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 折叠状态下的侧边栏 */
+.sider :global(.arco-layout-sider-collapsed) {
+  width: 64px !important;
+}
+
+.logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: linear-gradient(135deg, #F0F7FF 0%, #E8F4FD 100%);
+  border-bottom: 1px solid rgba(74, 144, 226, 0.15);
+  box-shadow: 0 2px 4px rgba(74, 144, 226, 0.08);
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 1px;
+}
+
+.menu {
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  border-right: none;
+  background: transparent !important;
+}
+
+/* 菜单项样式 */
+.menu :global(.arco-menu-item),
+.menu :global(.arco-menu-inline-header) {
+  margin: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* 折叠状态下的菜单项 */
+.menu :global(.arco-menu-collapse .arco-menu-item),
+.menu :global(.arco-menu-collapse .arco-menu-inline-header) {
+  justify-content: center;
+  padding: 0 !important;
+}
+
+.menu :global(.arco-menu-collapse .arco-menu-item .arco-icon),
+.menu :global(.arco-menu-collapse .arco-menu-inline-header .arco-icon) {
+  margin: 0 !important;
+  font-size: 20px;
+}
+
+.menu :global(.arco-menu-item):hover,
+.menu :global(.arco-menu-inline-header):hover {
+  background-color: var(--hover-bg) !important;
+  transform: translateX(4px);
+}
+
+.menu :global(.arco-menu-item):active,
+.menu :global(.arco-menu-inline-header):active {
+  background-color: var(--active-bg) !important;
+  transform: translateX(2px) scale(0.98);
+}
+
+/* 选中状态 */
+.menu :global(.arco-menu-item.arco-menu-selected) {
+  background: linear-gradient(90deg, #E0EFFF 0%, #D6ECFF 100%) !important;
+  color: var(--primary-color) !important;
+  font-weight: 600;
+  border-left: 3px solid var(--primary-color);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.15);
+}
+
+/* 折叠状态下的选中菜单 */
+.menu :global(.arco-menu-collapse .arco-menu-item.arco-menu-selected) {
+  border-left: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  margin: 8px auto;
+  background: linear-gradient(135deg, #E0EFFF 0%, #D6ECFF 100%) !important;
+}
+
+.menu :global(.arco-menu-item.arco-menu-selected):hover {
+  background: linear-gradient(90deg, #D6ECFF 0%, #C7E4FF 100%) !important;
+  transform: translateX(4px);
+}
+
+.menu :global(.arco-menu-item.arco-menu-selected .arco-icon) {
+  color: var(--primary-color) !important;
+}
+
+/* 子菜单样式 */
+.menu :global(.arco-menu-pop) {
+  background-color: #FAFCFF !important;
+  border-radius: 8px;
+  margin-left: 8px;
+}
+
+.menu :global(.arco-menu-pop .arco-menu-item) {
+  margin: 2px 4px;
+}
+
+.menu :global(.arco-menu-pop .arco-menu-item.arco-menu-selected) {
+  background: linear-gradient(90deg, #E0EFFF 0%, #D6ECFF 100%) !important;
+  color: var(--primary-color) !important;
+  border-left: 3px solid var(--primary-color);
+}
+
+/* 图标颜色 */
+.menu :global(.arco-icon) {
+  color: var(--primary-color);
+  transition: all 0.3s;
+  font-size: 18px;
+}
+
+.menu :global(.arco-menu-item:hover .arco-icon),
+.menu :global(.arco-menu-inline-header:hover .arco-icon) {
+  color: var(--primary-dark);
+  transform: scale(1.1);
+}
+
+.menu :global(.arco-menu-item.arco-menu-selected .arco-icon) {
+  transform: scale(1.05);
+}
+
+/* 滚动条样式 */
+.menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.menu::-webkit-scrollbar-thumb {
+  background: rgba(74, 144, 226, 0.3);
+  border-radius: 3px;
+}
+
+.menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 144, 226, 0.5);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: linear-gradient(90deg, #FFFFFF 0%, #F5FAFF 100%);
+  border-bottom: 1px solid rgba(74, 144, 226, 0.15);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+}
+
+.trigger {
+  font-size: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--primary-color) !important;
+}
+
+.trigger:hover {
+  background-color: var(--hover-bg) !important;
+  transform: scale(1.1);
+}
+
+.trigger:active {
+  transform: scale(0.95);
+  background-color: var(--active-bg) !important;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerRight :global(.arco-btn-text) {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--primary-color) !important;
+}
+
+.headerRight :global(.arco-btn-text):hover {
+  background-color: var(--hover-bg) !important;
+  transform: scale(1.1);
+}
+
+.headerRight :global(.arco-btn-text):active {
+  transform: scale(0.95);
+  background-color: var(--active-bg) !important;
+}
+
+.headerRight :global(.arco-badge) {
+  transition: transform 0.3s;
+}
+
+.headerRight :global(.arco-badge):hover {
+  transform: scale(1.05);
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+}
+
+.userInfo:hover {
+  background-color: var(--hover-bg);
+  border-color: rgba(74, 144, 226, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.15);
+}
+
+.userInfo:active {
+  transform: translateY(0);
+  background-color: var(--active-bg);
+}
+
+.username {
+  font-size: 14px;
+  color: var(--primary-dark);
+  font-weight: 500;
+}
+
+.userInfo :global(.arco-avatar) {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.userInfo:hover :global(.arco-avatar) {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
+}
+
+.content {
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  background: linear-gradient(135deg, #F5FAFF 0%, #FFFFFF 50%, #F0F7FF 100%);
+}
+
+/* 内容区滚动条样式 */
+.content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: rgba(74, 144, 226, 0.05);
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: rgba(74, 144, 226, 0.3);
+  border-radius: 4px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 144, 226, 0.5);
+}
+
+.contentInner {
+  padding: 24px;
+  min-height: 100%;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* 页面切换动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 波纹效果 */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .contentInner {
+    padding: 16px;
+  }
+}

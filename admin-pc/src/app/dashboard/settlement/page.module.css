@@ -1,0 +1,127 @@
+.container {
+  padding: 24px;
+  background-color: var(--color-bg-2);
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+.searchArea {
+  margin-bottom: 16px;
+}
+
+.statCards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.statValue {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--color-text-3);
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.taxInfo {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: var(--color-fill-2);
+  border-radius: 4px;
+}
+
+.taxInfo h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: var(--color-text-1);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.taxInfo p {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--color-text-2);
+  line-height: 1.6;
+}
+
+.taxBracket {
+  margin-top: 16px;
+  padding: 12px;
+  background: white;
+  border-radius: 4px;
+}
+
+.taxBracketTable {
+  width: 100%;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+
+.taxBracketTable th,
+.taxBracketTable td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-2);
+}
+
+.taxBracketTable th {
+  font-weight: 600;
+  background-color: var(--color-fill-2);
+}
+
+.grossAmount {
+  color: var(--color-text-1);
+  font-weight: 600;
+}
+
+.taxAmount {
+  color: var(--color-danger-6);
+  font-weight: 600;
+}
+
+.netAmount {
+  color: var(--color-success-6);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.detailSection {
+  margin-bottom: 24px;
+}
+
+.detailSection:last-child {
+  margin-bottom: 0;
+}
